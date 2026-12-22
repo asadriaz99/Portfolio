@@ -1,0 +1,320 @@
+/* The placeholder reserves the full hero square while the same video follows scrolling. */
+.character-slot {
+  width: 100%;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.companion {
+  position: fixed;
+  aspect-ratio: 1;
+  z-index: 4;
+  background: var(--paper);
+  border-radius: calc(50% * var(--shrink));
+  box-shadow: 0 6px 28px rgb(53 36 22 / calc(0.17 * var(--shrink)));
+}
+.companion .character {
+  width: 100%;
+  left: 0;
+  max-width: none;
+  border-radius: inherit;
+}
+.companion .hint,
+.companion .rays {
+  opacity: calc(1 - var(--shrink) * 3);
+}
+.companion .portrait.developer {
+  transform: translateY(-1%) scale(1.064);
+  clip-path: inset(4.5% 3.5% 1.6%);
+}
+.companion:not(.small) .character {
+  overflow: clip;
+  overflow-clip-margin: 0;
+}
+.companion.small .character {
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px #ffffff91;
+}
+.companion.small .portrait {
+  transform: translateY(21%) scale(1.45);
+}
+.companion.small .portrait.developer {
+  transform: translateY(15%) scale(1.46);
+}
+.companion.small .hint,
+.companion.small .rays,
+.dismiss {
+  display: none;
+}
+.small .dismiss {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #ddd6cc;
+  border-radius: 50%;
+  background: var(--paper);
+  position: absolute;
+  right: -3px;
+  top: -5px;
+}
+.dismiss:hover {
+  background: var(--ink);
+  color: white;
+}
+.player {
+  font-size: clamp(13px, 1.1vw, 18px);
+  justify-self: end;
+  margin-right: 2vw;
+  width: 10.1em;
+  padding: 0.85em 0.75em 0.8em;
+  border: 0.11em solid #b8b7b4;
+  border-radius: 1.65em;
+  background: linear-gradient(
+    128deg,
+    #fdfcf9,
+    #e9e8e6 39%,
+    #fcfaf6 65%,
+    #e6e5e2
+  );
+  box-shadow:
+    inset 0.15em 0.16em 0.19em white,
+    inset -0.14em -0.16em 0.2em #a8a6a2,
+    0.08em 0.15em 0.04em #969490,
+    0.35em 1.2em 1.9em #4e423225,
+    0.1em 0.5em 0.5em #493a2612;
+  transform: rotate(6deg);
+  transition: transform 0.35s ease;
+}
+.player:hover,
+.player:focus-within {
+  transform: rotate(0);
+}
+.screen {
+  height: 6.5em;
+  background: linear-gradient(155deg, #cbd4da, #e3e7e8);
+  border: 0.13em solid #858989;
+  box-shadow:
+    inset 1px 2px 4px #43484738,
+    0 1px 1px white;
+  border-radius: 0.67em;
+  padding: 0.57em 0.64em;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #283136;
+  font-family: Consolas, monospace;
+}
+.display-head,
+.screen > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.display-head {
+  font-size: 0.72em;
+  letter-spacing: 0.02em;
+}
+.screen > a {
+  font-size: 0.98em;
+  letter-spacing: -0.06em;
+  font-weight: bold;
+}
+.meter {
+  height: 0.25em;
+  border-radius: 1em;
+  background: #abb2b5;
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: #37424a;
+  transition: width 0.25s;
+}
+.tracklist {
+  height: 100%;
+  display: grid;
+  align-content: space-between;
+  font-size: 0.82em;
+}
+.tracklist a:hover,
+.tracklist a:focus-visible {
+  background: #333a40;
+  color: white;
+}
+.wheel {
+  position: relative;
+  width: 8.1em;
+  height: 8.1em;
+  margin: 1.05em auto 0;
+  background: linear-gradient(110deg, #f3f1ed, #fff 67%, #f4f3f1);
+  border-radius: 50%;
+  color: #5e5d59;
+  box-shadow:
+    inset 1px 2px 3px #aea9a477,
+    0 1px 2px white;
+}
+.wheel button,
+.wheel a {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  translate: -50% -50%;
+  left: 50%;
+  top: 50%;
+  height: 32%;
+  width: 32%;
+  border-radius: 100%;
+  font-size: inherit;
+}
+.wheel button:hover {
+  color: #de5200;
+}
+.wheel svg {
+  width: 1em;
+  height: 1em;
+}
+.wheel .list {
+  top: 16%;
+  font-size: 0.66em;
+  font-weight: 750;
+  letter-spacing: 0.03em;
+  width: 52%;
+}
+.wheel .prev {
+  left: 15%;
+}
+.wheel .skip {
+  left: 85%;
+}
+.wheel .prev svg,
+.wheel .skip svg {
+  fill: currentColor;
+  width: 0.85em;
+}
+.wheel .player-sound {
+  top: 84%;
+}
+.wheel .go {
+  width: 38%;
+  height: 38%;
+  background: linear-gradient(140deg, #ff9556, #ff671c 67%, #e6550c);
+  color: white;
+  box-shadow:
+    inset 0.05em 0.1em 0.1em #ffccad,
+    0 2px 4px #55361655;
+}
+.wheel .go svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+.wheel .go:hover {
+  filter: brightness(0.95);
+}
+@media (min-width: 761px) and (orientation: landscape), (min-width: 1001px) {
+  .hero.wrap {
+    width: min(90%, 1580px);
+    grid-template-columns: 1fr min(46vw, 72svh, 765px) 1fr;
+    padding-block: 6px;
+  }
+  .hero .intro {
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .hello {
+    font-size: clamp(25px, 2.25vw, 42px);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: min(4.62vw, 81px);
+  }
+  .roles {
+    font-size: clamp(19px, 1.8vw, 32px);
+    line-height: 1.45;
+    max-width: 10em;
+    margin-top: 17px;
+  }
+  .role svg {
+    top: 88%;
+  }
+  .pitch {
+    font-size: clamp(15px, 1.2vw, 20px);
+    max-width: 16em;
+    line-height: 1.48;
+    margin: 22px 0 25px;
+    min-height: 4.44em;
+  }
+  .buttons {
+    gap: clamp(12px, 1.25vw, 22px);
+  }
+  .buttons .pill {
+    font-size: clamp(13px, 1.05vw, 18px);
+    gap: 0.6em;
+    padding: 0 1.2em;
+    height: 3.25em;
+  }
+  .buttons .outline {
+    border: none;
+    padding: 0;
+  }
+  .buttons .pill svg {
+    width: 1.1em;
+  }
+  .hint {
+    top: 9%;
+    left: 0%;
+    font-size: clamp(19px, 1.7vw, 29px);
+  }
+}
+@media (min-width: 761px) and (max-width: 1120px) and (orientation: landscape) {
+  .buttons {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .buttons .outline {
+    height: 2.1em;
+    padding-left: 5px;
+  }
+  .pitch {
+    min-height: 6em;
+    margin: 16px 0;
+  }
+  .hero.wrap {
+    grid-template-columns: 1fr min(43vw, 68svh) 1fr;
+  }
+}
+@media (max-width: 760px), (max-width: 1000px) and (orientation: portrait) {
+  .player {
+    display: none;
+  }
+  .character-slot {
+    width: min(79vw, 420px);
+    margin-block: clamp(15px, 2.7vh, 28px) 0;
+  }
+  .hero.wrap {
+    gap: 0;
+  }
+  .hero .intro {
+    display: contents;
+  }
+  .hero .pitch {
+    order: 1;
+    margin: 12px auto 21px;
+  }
+  .hero .buttons {
+    order: 2;
+  }
+  .companion .hint {
+    left: 1%;
+    top: 9%;
+  }
+  .companion.small .dismiss {
+    width: 26px;
+    height: 26px;
+  }
+}
+.portrait img[hidden] {
+  display: none;
+}
