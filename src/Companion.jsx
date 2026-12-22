@@ -9,6 +9,9 @@ export default function Companion({ children }) {
     const anchor = slot.current
     const card = floating.current
     const footer = document.querySelector('footer .bottom')
+    const controls = document.querySelectorAll(
+      '.client-work a, .poster-controls, .art-button, .contact-links button',
+    )
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
     function position() {
@@ -18,8 +21,21 @@ export default function Companion({ children }) {
       const gap = width < 760 ? 12 : 18
       const size = Math.min(106, Math.max(70, width * 0.071))
       const right = width - gap - size
-      const bottom =
+      let bottom =
         Math.min(innerHeight, footer.getBoundingClientRect().top) - gap - size
+      // Keep the character off the controls on small screens.
+      if (width <= 1100) {
+        for (const control of controls) {
+          const box = control.getBoundingClientRect()
+          if (
+            box.right > right &&
+            box.bottom > bottom - gap &&
+            box.top < bottom + size + gap
+          ) {
+            bottom = Math.max(gap, box.top - size - gap)
+          }
+        }
+      }
       const distance = rect.top + scrollY + rect.height * 0.34
       const start = Math.max(30, distance - Math.min(440, innerHeight * 0.56))
       const t = Math.min(

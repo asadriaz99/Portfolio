@@ -1,81 +1,73 @@
-export const email = 'asadriaz88218821@gmail.com'
-export const linkedin = 'https://www.linkedin.com/in/asad-riaz-pm/'
+export const email = 'heyasadriaz@gmail.com'
 
 export const projects = [
-  {
-    title: 'From mockups to live sites',
-    category: 'Web development',
-    image: '/web.webp',
-    color: '#ffe9d8',
-    context: 'Entertainer Asia · 2025',
-    summary:
-      'During my web development internship, I worked with designers and backend developers to turn mockups into responsive interfaces.',
-    detail:
-      'I built components in React and Next.js, styled them with Tailwind CSS and checked layouts across browsers. I also deployed production sites, including Success Lab and my earlier design portfolio.',
-    tags: ['React', 'Next.js', 'Tailwind CSS'],
-    links: [['Success Lab', 'https://successlab.tech/']],
-  },
-  {
-    title: 'NetSuite project delivery',
-    category: 'Project management',
-    image: '/board.webp',
-    color: '#e1efe7',
-    context: 'California Chemical · 2026',
-    summary:
-      'When someone on the leadership team needs a change in NetSuite, I’m the person who turns that request into a ticket the development team can act on.',
-    detail:
-      'I clarify what’s happening, document the expected outcome and agree on priorities. Then I track each issue through resolution and keep operations, procurement and leadership updated on progress and risks.',
-    tags: ['NetSuite', 'Issue tracking', 'Stakeholder communication'],
-  },
-  {
-    title: 'Urdu sign language recognition',
-    category: 'Web app · Machine learning',
-    image: '/sign.webp',
-    color: '#eee8fb',
-    context: 'Computer science · Team project',
-    summary:
-      'My team and I built a web app that uses machine learning to identify individual letters of the Urdu alphabet from images of hand signs.',
-    detail:
-      'We focused on recognizing one letter at a time. We designed the app so future versions could extend that work to whole words and sentences.',
-    tags: ['Machine learning', 'Image recognition', 'Web app'],
-  },
-  {
-    title: 'Leading a 150+ member society',
-    category: 'Team leadership',
-    image: '/club.webp',
-    color: '#fbefcc',
-    context: 'Bahria University · 2022 – 2024',
-    summary:
-      'As president of the Character Building Society, I led more than 150 members and managed planning and budgets for five or more university events.',
-    detail:
-      'I coordinated with sponsors, university administrators and student teams to get each event ready. Member engagement increased by 65% during my term.',
-    tags: ['Leadership', 'Event planning', 'Budgeting'],
-  },
+  [
+    'California Chemical',
+    'californiachemical.com',
+    'Specialty chemicals',
+    'California Chemical supplies and manufactures specialty ingredients. I built a site where formulators can search for products, browse by industry and request a quote.',
+  ],
+  [
+    'The Beauty House',
+    'thebeautyhouse.us',
+    'Beauty & formulation',
+    'The Beauty House helps founders develop beauty products and launch brands. The site introduces its formulation, product development and brand incubation services.',
+  ],
+  [
+    'Corpolicious',
+    'corpolicious.com',
+    'Food & retail',
+    'A Karachi waffle shop specializing in Belgian pearl sugar waffles. The site brings its playful corporate theme to the menu, online store and corporate orders.',
+  ],
+  [
+    'Octal State',
+    'octalstate.com',
+    'Technology',
+    'Octal State works in systems architecture and engineering. I built its web presence to introduce the business and its technical services.',
+  ],
+  [
+    'Ordelis Academy',
+    'ordelisacademy.com',
+    'IT education',
+    'Ordelis Academy teaches IT courses. I built its website to introduce the academy and help prospective students explore their training options.',
+  ],
 ]
 
-export const jobs = [
+export const journey = [
   [
+    '2+ years · Freelance',
+    'Web Developer & Graphic Designer',
+    'Independent clients',
+    'I design brand identities and interfaces, then build responsive websites for clients across beauty, food, technology and education.',
+  ],
+  [
+    'February 2026 – Present',
     'Project Coordinator',
     'California Chemical',
-    'Feb 2026 – Present',
-    'I coordinate internal projects across leadership, operations and procurement. I plan milestones, flag schedule risks and track NetSuite requests from the first report through resolution.',
+    'I turn NetSuite requests into development tasks, set milestones and keep leadership, operations and procurement up to date.',
   ],
   [
+    'January 2026 · Graduation',
+    'BS in Computer Science',
+    'Bahria University, Karachi',
+    'I studied computer science and worked with a team on Urdu sign language recognition using machine learning.',
+  ],
+  [
+    'August 2025 – January 2026',
     'Supply Chain Executive',
     'California Chemical',
-    'Aug 2025 – Jan 2026',
-    'I managed purchasing and order fulfillment, negotiated vendor terms and resolved shipping discrepancies. After six months, I moved into project coordination.',
+    'I coordinated orders and negotiated with suppliers. After six months, I moved into project coordination.',
   ],
   [
-    'Web Development Intern',
-    'Entertainer Asia',
-    'Apr 2025 – Jul 2025',
-    'I worked remotely with designers and backend engineers to build responsive interfaces in React, Next.js and Tailwind CSS, then deployed the sites to production.',
+    'September 2022 – January 2024',
+    'Club President',
+    'Character Building Society · Bahria University',
+    'I led a society of 150+ members, managed event budgets and worked with sponsors. Member engagement grew by 65% during my term.',
   ],
   [
-    'Graphic Design Intern',
-    'SQ Training and Consultancy',
-    'Aug 2024 – Jan 2025',
-    'I created digital campaigns, banners and print materials in Figma and Adobe Illustrator, working within each client’s brand guidelines.',
+    'Earlier education',
+    'Intermediate in Pre-Engineering',
+    'Army Public College Saddar, Karachi',
+    '',
   ],
 ]

@@ -7,23 +7,23 @@ import {
   Download,
   Globe2,
   Mail,
-  Linkedin,
   Menu,
   X,
-  Plus,
   Copy,
   Check,
-  ArrowRight,
 } from 'lucide-react'
 import '@fontsource-variable/dm-sans'
 import '@fontsource/caveat/latin-600.css'
-import { projects, jobs, email, linkedin } from './content'
+import { email } from './content'
+import Journey from './Journey'
+import { Work, About } from './Showcase'
 import Sound, { useSound } from './Sound'
 import Player from './Player'
 import Companion from './Companion'
 import Portrait from './Portrait'
 import './style.css'
 import './stage.css'
+import './studio.css'
 
 function Logo() {
   return (
@@ -220,190 +220,9 @@ function Home() {
           Scroll to explore
         </a>
         <div className="social">
-          <a
-            href={linkedin}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn"
-          >
-            <Linkedin size={21} />
-          </a>
           <a href={'mailto:' + email} aria-label="Email Asad">
-            <Mail size={23} />
+            <Mail size={19} /> Email me
           </a>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function ProjectImage({ project }) {
-  return (
-    <div className="cover" style={{ backgroundColor: project.color }}>
-      <img loading="lazy" src={project.image} alt="" />
-    </div>
-  )
-}
-
-function Details({ index, setIndex }) {
-  const modal = useRef(null)
-  const project = projects[index]
-  useEffect(() => {
-    const dialog = modal.current
-    dialog.showModal()
-    return () => dialog.close()
-  }, [])
-  useEffect(() => {
-    modal.current.scrollTop = 0
-  }, [index])
-  return (
-    <dialog
-      ref={modal}
-      aria-labelledby="project-name"
-      onClose={() => setIndex(null)}
-      onClick={(e) => {
-        if (e.target === modal.current) modal.current.close()
-      }}
-    >
-      <article>
-        <button
-          className="circle close"
-          aria-label="Close details"
-          onClick={() => modal.current.close()}
-        >
-          <X />
-        </button>
-        <ProjectImage project={project} />
-        <div className="detail-text">
-          <small>{project.context}</small>
-          <h3 id="project-name" aria-live="polite">
-            {project.title}
-          </h3>
-          <p>{project.summary}</p>
-          <p>{project.detail}</p>
-          <div className="tags">
-            {project.tags.map((t) => (
-              <span key={t}>{t}</span>
-            ))}
-          </div>
-          {project.links?.map(([name, url]) => (
-            <a
-              className="external"
-              key={name}
-              href={url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {name} <ArrowUpRight size={16} />
-            </a>
-          ))}
-          <button
-            className="next"
-            onClick={() => setIndex((index + 1) % projects.length)}
-          >
-            Next project <ArrowRight size={18} />
-          </button>
-        </div>
-      </article>
-    </dialog>
-  )
-}
-
-function Work() {
-  const [index, setIndex] = useState(null)
-  return (
-    <section id="work" className="block wrap">
-      <h2>
-        Selected work<span>.</span>
-      </h2>
-      <div className="projects">
-        {projects.map((project, i) => (
-          <button
-            className="project"
-            key={project.title}
-            onClick={() => setIndex(i)}
-            aria-haspopup="dialog"
-          >
-            <ProjectImage project={project} />
-            <div className="caption">
-              <div>
-                <small>{project.category}</small>
-                <h3>{project.title}</h3>
-              </div>
-              <span className="circle">
-                <ArrowUpRight />
-              </span>
-            </div>
-          </button>
-        ))}
-      </div>
-      {index !== null && <Details index={index} setIndex={setIndex} />}
-    </section>
-  )
-}
-
-function Experience() {
-  return (
-    <section id="experience" className="block wrap">
-      <h2>
-        Experience<span>.</span>
-      </h2>
-      {jobs.map(([role, company, date, details]) => (
-        <details key={role}>
-          <summary>
-            <div>
-              <h3>{role}</h3>
-              <p>{company}</p>
-            </div>
-            <time>{date}</time>
-            <span className="circle">
-              <Plus />
-            </span>
-          </summary>
-          <p>{details}</p>
-        </details>
-      ))}
-    </section>
-  )
-}
-
-function About() {
-  return (
-    <section id="about" className="block wrap">
-      <div className="bio-art">
-        <img loading="lazy" src="/manager.webp" alt="" />
-      </div>
-      <div>
-        <h2>
-          About me<span>.</span>
-        </h2>
-        <p>
-          I’m Asad, a web developer and project manager based in Karachi,
-          Pakistan. I started in graphic design, moved into frontend development
-          and now coordinate projects at California Chemical.
-        </p>
-        <p>
-          Working in supply chain taught me how a small software issue can hold
-          up an entire order. Today I work with the people reporting those
-          problems and the developers fixing them.
-        </p>
-        <p>
-          I graduated from Bahria University in January 2026 with a BS in
-          Computer Science. I speak English and Urdu.
-        </p>
-        <div className="tags">
-          {[
-            'JavaScript',
-            'React',
-            'Next.js',
-            'Tailwind CSS',
-            'Figma',
-            'NetSuite',
-            'Trello',
-            'Notion',
-          ].map((t) => (
-            <span key={t}>{t}</span>
-          ))}
         </div>
       </div>
     </section>
@@ -440,14 +259,6 @@ function Contact() {
           >
             {status === 'Copied!' ? <Check /> : <Copy />}
           </button>
-          <a
-            href={linkedin}
-            className="profile"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn <ArrowUpRight />
-          </a>
         </div>
         <div role="status">{status}</div>
         <div className="bottom">
@@ -468,7 +279,7 @@ function App() {
       <main>
         <Home />
         <Work />
-        <Experience />
+        <Journey />
         <About />
       </main>
       <Contact />

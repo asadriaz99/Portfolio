@@ -29,6 +29,8 @@ To check a release locally, use `npm ci`, `npm run build` and `npm run preview`.
 
 ## Edit
 
-Project descriptions, external links, experience and contact details are in `src/content.js`. The bio and introduction are in `src/main.jsx`. Styles are in `src/style.css`. The illustrations are stylized mascots. The fonts are bundled locally.
+Edit projects, timeline entries and email in `src/content.js`. Work and About are in `src/Showcase.jsx`. The scroll-traced timeline is in `src/Journey.jsx`. The introduction and contact components are in `src/main.jsx`.
 
-The download in `public/Asad-Riaz.pdf` includes the original résumé contact information, including the phone number. Review the PDF before publishing and replace it with a public version if needed. Rebuild after replacing any file.
+`src/Studio.jsx` contains the interactive Urdu alphabet illustration and local poster maker. The animation illustrates the alphabet recognized by the team project. It does not process camera images. Poster titles stay in the browser, and visitors can save a PNG directly to their device.
+
+The résumé in `public/Asad-Riaz.pdf` is the public, email-only version. Keep the website and résumé in sync when changing projects or experience. Rebuild after replacing any file.
