@@ -13,10 +13,7 @@ export const projects = [
     detail:
       'I built components in React and Next.js, styled them with Tailwind CSS and checked layouts across browsers. I also deployed production sites, including Success Lab and my earlier design portfolio.',
     tags: ['React', 'Next.js', 'Tailwind CSS'],
-    links: [
-      ['Success Lab', 'https://successlab.tech/'],
-      ['Design portfolio', 'https://asad99.netlify.app/'],
-    ],
+    links: [['Success Lab', 'https://successlab.tech/']],
   },
   {
     title: 'NetSuite project delivery',
