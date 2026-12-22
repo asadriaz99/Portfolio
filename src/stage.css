@@ -18,11 +18,10 @@
   max-width: none;
   border-radius: inherit;
 }
-.companion .hint,
 .companion .rays {
   opacity: calc(1 - var(--shrink) * 3);
 }
-.companion .portrait.developer {
+.companion .portrait {
   transform: translateY(-1%) scale(1.064);
   clip-path: inset(4.5% 3.5% 1.6%);
 }
@@ -35,12 +34,8 @@
   box-shadow: inset 0 0 0 1px #ffffff91;
 }
 .companion.small .portrait {
-  transform: translateY(21%) scale(1.45);
-}
-.companion.small .portrait.developer {
   transform: translateY(15%) scale(1.46);
 }
-.companion.small .hint,
 .companion.small .rays,
 .dismiss {
   display: none;
@@ -261,11 +256,6 @@
   .buttons .pill svg {
     width: 1.1em;
   }
-  .hint {
-    top: 9%;
-    left: 0%;
-    font-size: clamp(19px, 1.7vw, 29px);
-  }
 }
 @media (min-width: 761px) and (max-width: 1120px) and (orientation: landscape) {
   .buttons {
@@ -305,10 +295,6 @@
   }
   .hero .buttons {
     order: 2;
-  }
-  .companion .hint {
-    left: 1%;
-    top: 9%;
   }
   .companion.small .dismiss {
     width: 26px;

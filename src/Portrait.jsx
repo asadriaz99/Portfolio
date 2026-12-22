@@ -39,43 +39,27 @@ function nextFrame(current, target, step) {
 }
 
 // Preserve the original irises and highlights. Only repaint the visible
-// eye openings for the forward-facing pose and the manager illustration.
+// eye openings for the forward-facing video frame.
 const eyes = [
   [
-    [
-      452,
-      359,
-      17,
-      'M421 360 Q423 345 447 343 Q465 341 469 361 Q467 374 444 378 Q421 380 421 360Z',
-    ],
-    [
-      545,
-      334,
-      17,
-      'M519 352 Q515 326 538 319 Q555 313 572 327 Q572 341 552 349 Q537 355 519 352Z',
-    ],
+    452,
+    359,
+    17,
+    'M421 360 Q423 345 447 343 Q465 341 469 361 Q467 374 444 378 Q421 380 421 360Z',
   ],
   [
-    [
-      442,
-      301,
-      18.5,
-      'M408 306 Q410 286 434 284 Q458 283 462 309 Q445 324 421 322 Q407 321 408 306Z',
-    ],
-    [
-      545,
-      273,
-      19,
-      'M513 295 Q511 268 536 258 Q557 251 574 265 Q573 283 550 290 Q529 297 513 295Z',
-    ],
+    545,
+    334,
+    17,
+    'M519 352 Q515 326 538 319 Q555 313 572 327 Q572 341 552 349 Q537 355 519 352Z',
   ],
 ]
-function drawEyes(ctx, source, manager, dx, dy) {
+function drawEyes(ctx, source, dx, dy) {
   ctx.clearRect(0, 0, 240, 160)
-  if (Math.hypot(dx, dy) < 0.15 || (manager && !source.naturalWidth)) return
+  if (Math.hypot(dx, dy) < 0.15) return
   ctx.save()
   ctx.translate(-370, -240)
-  for (const [x, y, r, outline] of eyes[Number(manager)]) {
+  for (const [x, y, r, outline] of eyes) {
     ctx.save()
     ctx.clip(new Path2D(outline))
     const white = ctx.createRadialGradient(x, y + 7, 4, x, y, 34)
@@ -102,17 +86,15 @@ function drawEyes(ctx, source, manager, dx, dy) {
   ctx.restore()
 }
 
-export default function Portrait({ manager }) {
+export default function Portrait() {
   const video = useRef(null)
   const forward = useRef(null)
-  const still = useRef(null)
   const gaze = useRef(null)
   const played = useRef(false)
 
   useEffect(() => {
     const clip = video.current
     const poster = forward.current
-    const image = still.current
     const ctx = gaze.current.getContext('2d')
     const root = document.documentElement
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -131,47 +113,42 @@ export default function Portrait({ manager }) {
     function tick(now) {
       raf = 0
       if (!visible || motion.matches) return
-      if (!manager && !clip.error) {
-        if (clip.readyState < 2 || clip.seeking) return // seeked/loadeddata will resume
-        const current = frame()
-        if (current !== target) {
-          poster.hidden = true
-          ctx.clearRect(0, 0, 240, 160)
-          if (now - lastStep >= 15) {
-            const step = Math.min(
-              3,
-              Math.max(1, Math.round((now - lastStep) / 17)),
-            )
-            const next = nextFrame(current, target, step)
-            lastStep = now
-            clip.currentTime = (next + 0.25) / FPS
-          } else queue()
-          return
-        }
-        if (current !== 0) return
-        // A seek can complete before the compositor displays frame zero.
-        // Use the same decoded still for both the face and the eye overlay.
-        if (!poster.naturalWidth) return
-        poster.hidden = false
+      if (clip.error) return
+      if (clip.readyState < 2 || clip.seeking) return // seeked/loadeddata will resume
+      const current = frame()
+      if (current !== target) {
+        poster.hidden = true
+        ctx.clearRect(0, 0, 240, 160)
+        if (now - lastStep >= 15) {
+          const step = Math.min(
+            3,
+            Math.max(1, Math.round((now - lastStep) / 17)),
+          )
+          const next = nextFrame(current, target, step)
+          lastStep = now
+          clip.currentTime = (next + 0.25) / FPS
+        } else queue()
+        return
       }
+      if (current !== 0) return
+      // A seek can complete before the compositor displays frame zero.
+      // Use the same decoded still for both the face and the eye overlay.
+      if (!poster.naturalWidth) return
+      poster.hidden = false
       const moveX = clamp(x * 20, -14, 10)
       const moveY = clamp(y * 16, -7, 7)
       dx += (moveX - dx) * 0.28
       dy += (moveY - dy) * 0.28
-      if (manager || (clip.readyState >= 2 && !clip.error)) {
-        drawEyes(ctx, manager ? image : poster, manager, dx, dy)
-      }
+      drawEyes(ctx, poster, dx, dy)
       if (Math.abs(dx - moveX) + Math.abs(dy - moveY) > 0.08) queue()
     }
     function point(event) {
       if (!visible || motion.matches || event.pointerType === 'touch') return
-      const box = (manager ? image : clip).getBoundingClientRect()
+      const box = clip.getBoundingClientRect()
       const range = Math.max(box.width, Math.min(500, innerWidth * 0.45))
       x = (event.clientX - box.left - box.width * 0.49) / range
-      y =
-        (event.clientY - box.top - box.height * (manager ? 0.29 : 0.345)) /
-        range
-      target = manager ? 0 : pose(x, y)
+      y = (event.clientY - box.top - box.height * 0.345) / range
+      target = pose(x, y)
       played.current = true
       clip.pause()
       queue()
@@ -182,13 +159,13 @@ export default function Portrait({ manager }) {
       queue()
     }
     function resume() {
-      if (clip.paused && played.current && !manager && visible) queue()
+      if (clip.paused && played.current && visible) queue()
     }
     function sync() {
       cancelAnimationFrame(raf)
       raf = 0
       ctx.clearRect(0, 0, 240, 160)
-      if (!visible || motion.matches || manager) {
+      if (!visible || motion.matches) {
         clip.pause()
         if (clip.readyState && !clip.error) clip.currentTime = 0
         return
@@ -203,7 +180,6 @@ export default function Portrait({ manager }) {
       visible = entry.isIntersecting
       sync()
     })
-    if (manager) sync()
     observer.observe(clip)
     motion.addEventListener('change', sync)
     root.addEventListener('pointermove', point)
@@ -226,41 +202,34 @@ export default function Portrait({ manager }) {
       cancelAnimationFrame(raf)
       ctx.clearRect(0, 0, 240, 160)
     }
-  }, [manager])
+  }, [])
 
   return (
-    <>
-      <span className={'portrait developer' + (manager ? '' : ' show')}>
-        <video
-          ref={video}
-          src="/hero.webm"
-          poster={posterUrl}
-          preload="auto"
-          playsInline
-          muted
-          disablePictureInPicture
-          aria-hidden="true"
-        />
-        <img
-          hidden
-          ref={forward}
-          src={posterUrl}
-          alt=""
-          style={{ filter: 'brightness(1.035)' }}
-        />
-      </span>
-      <span className={'portrait' + (manager ? ' show' : '')}>
-        <img ref={still} src="/manager.webp" alt="" />
-      </span>
-      <span className={'portrait show' + (manager ? '' : ' developer')}>
-        <canvas
-          aria-hidden="true"
-          ref={gaze}
-          width="240"
-          height="160"
-          style={{ left: '37%', top: '24%', width: '24%', height: '16%' }}
-        />
-      </span>
-    </>
+    <span className="portrait">
+      <video
+        ref={video}
+        src="/hero.webm"
+        poster={posterUrl}
+        preload="auto"
+        playsInline
+        muted
+        disablePictureInPicture
+        aria-hidden="true"
+      />
+      <img
+        hidden
+        ref={forward}
+        src={posterUrl}
+        alt=""
+        style={{ filter: 'brightness(1.035)' }}
+      />
+      <canvas
+        aria-hidden="true"
+        ref={gaze}
+        width="240"
+        height="160"
+        style={{ left: '37%', top: '24%', width: '24%', height: '16%' }}
+      />
+    </span>
   )
 }

@@ -16,7 +16,6 @@ import '@fontsource-variable/dm-sans'
 import '@fontsource/caveat/latin-600.css'
 import { email } from './content'
 import Journey from './Journey'
-import Studio from './Studio'
 import { Work, About } from './Showcase'
 import Sound, { useSound } from './Sound'
 import Player from './Player'
@@ -36,8 +35,6 @@ function Logo() {
 
 function Header({ sound }) {
   const [open, setOpen] = useState(false)
-  const [playing, setPlaying] = useState(false)
-  const playground = useRef(null)
   const nav = useRef(null)
   const trigger = useRef(null)
   useEffect(() => {
@@ -83,44 +80,7 @@ function Header({ sound }) {
             {label}
           </a>
         ))}
-        <button
-          className="play-link"
-          aria-haspopup="dialog"
-          onClick={() => {
-            if (open) trigger.current.focus()
-            setOpen(false)
-            setPlaying(true)
-            playground.current.showModal()
-          }}
-        >
-          Playground
-        </button>
       </nav>
-      <dialog
-        className="playground"
-        ref={playground}
-        aria-labelledby="play-title"
-        onClose={() => setPlaying(false)}
-        onClick={(event) => {
-          if (event.target === playground.current) playground.current.close()
-        }}
-      >
-        <div className="play-inner">
-          <div className="play-heading">
-            <h2 id="play-title">
-              Playground<span>.</span>
-            </h2>
-            <button
-              className="circle"
-              aria-label="Close playground"
-              onClick={() => playground.current.close()}
-            >
-              <X />
-            </button>
-          </div>
-          {playing && <Studio />}
-        </div>
-      </dialog>
       <div className="actions">
         <Sound {...sound} />
         <a className="pill dark talk" href="#contact">
@@ -161,44 +121,21 @@ function Location() {
   )
 }
 
-function Underline({ children, visible }) {
+function Underline({ children }) {
   return (
     <span className="role">
       {children}
       <svg viewBox="0 0 230 16" preserveAspectRatio="none" aria-hidden="true">
-        <path
-          className={visible ? 'draw' : ''}
-          pathLength="1"
-          d="M3 12Q107 -3 227 7"
-        />
+        <path className="draw" pathLength="1" d="M3 12Q107 -3 227 7" />
       </svg>
     </span>
   )
 }
 
-function Character({ manager, onChange }) {
+function Character() {
   return (
-    <button
-      className="character"
-      onClick={onChange}
-      aria-label={
-        manager ? 'Switch to web developer' : 'Switch to project manager'
-      }
-    >
-      <Portrait manager={manager} />
-      <span className="hint script" aria-hidden="true">
-        Click me!
-        <svg
-          viewBox="0 0 104 66"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M4 3C-2 48 68 51 58 25C50 6 17 44 63 55C78 59 88 55 99 49m-13-5 14 4-7 14" />
-        </svg>
-      </span>
+    <div className="character" aria-hidden="true">
+      <Portrait />
       <svg
         className="rays"
         aria-hidden="true"
@@ -207,12 +144,11 @@ function Character({ manager, onChange }) {
       >
         <path d="M5 41C4 36 10 11 13 6C16 1 24 4 22 11L9 41Q6 45 5 41M25 51C25 46 53 14 60 10C66 7 73 14 65 21L30 53Q24 57 25 51M43 68Q66 57 76 57C84 57 84 67 76 68L45 73Q37 73 43 68" />
       </svg>
-    </button>
+    </div>
   )
 }
 
 function Home() {
-  const [manager, setManager] = useState(false)
   const sound = useSound()
   return (
     <section id="home">
@@ -226,14 +162,12 @@ function Home() {
             Asad Riaz<span>.</span>
           </h1>
           <div className="roles">
-            <Underline visible={!manager}>Web Developer</Underline>{' '}
-            <em>&amp;</em>{' '}
-            <Underline visible={manager}>Project Manager</Underline>
+            <Underline>Web Developer</Underline> <em>&amp;</em>{' '}
+            <span className="role">Project Manager</span>
           </div>
-          <p aria-live="polite" className="pitch">
-            {manager
-              ? 'I turn requests into clear tasks, flag risks and keep teams on track for launch.'
-              : 'I build responsive websites with React and lead projects from the first idea to launch.'}
+          <p className="pitch">
+            I build responsive websites with React and lead projects from the
+            first idea to launch.
           </p>
           <div className="buttons">
             <a className="pill dark" href="#work">
@@ -249,7 +183,7 @@ function Home() {
           </div>
         </div>
         <Companion>
-          <Character manager={manager} onChange={() => setManager(!manager)} />
+          <Character />
         </Companion>
         <Player sound={sound} />
       </div>
