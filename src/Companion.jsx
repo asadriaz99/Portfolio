@@ -10,7 +10,7 @@ export default function Companion({ children }) {
     const card = floating.current
     const footer = document.querySelector('footer .bottom')
     const controls = document.querySelectorAll(
-      '.client-work a, .poster-controls, .art-button, .contact-links button',
+      '.client-work a, .contact-links button',
     )
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0

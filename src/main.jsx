@@ -16,6 +16,7 @@ import '@fontsource-variable/dm-sans'
 import '@fontsource/caveat/latin-600.css'
 import { email } from './content'
 import Journey from './Journey'
+import Studio from './Studio'
 import { Work, About } from './Showcase'
 import Sound, { useSound } from './Sound'
 import Player from './Player'
@@ -35,6 +36,8 @@ function Logo() {
 
 function Header({ sound }) {
   const [open, setOpen] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  const playground = useRef(null)
   const nav = useRef(null)
   const trigger = useRef(null)
   useEffect(() => {
@@ -80,7 +83,44 @@ function Header({ sound }) {
             {label}
           </a>
         ))}
+        <button
+          className="play-link"
+          aria-haspopup="dialog"
+          onClick={() => {
+            if (open) trigger.current.focus()
+            setOpen(false)
+            setPlaying(true)
+            playground.current.showModal()
+          }}
+        >
+          Playground
+        </button>
       </nav>
+      <dialog
+        className="playground"
+        ref={playground}
+        aria-labelledby="play-title"
+        onClose={() => setPlaying(false)}
+        onClick={(event) => {
+          if (event.target === playground.current) playground.current.close()
+        }}
+      >
+        <div className="play-inner">
+          <div className="play-heading">
+            <h2 id="play-title">
+              Playground<span>.</span>
+            </h2>
+            <button
+              className="circle"
+              aria-label="Close playground"
+              onClick={() => playground.current.close()}
+            >
+              <X />
+            </button>
+          </div>
+          {playing && <Studio />}
+        </div>
+      </dialog>
       <div className="actions">
         <Sound {...sound} />
         <a className="pill dark talk" href="#contact">

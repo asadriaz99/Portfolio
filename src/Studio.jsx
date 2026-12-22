@@ -281,12 +281,11 @@ export default function Studio() {
       <article>
         <LetterArt />
         <div className="studio-text">
-          <small>AI applications · Computer vision</small>
-          <h3>Urdu Sign Language Translator</h3>
+          <small>Interactive type</small>
+          <h3>Letters in motion</h3>
           <p>
-            My team and I built a web app that recognizes individual letters of
-            the Urdu alphabet from images of hand signs. The letter animation
-            above lets you explore six of those characters.
+            Move your pointer through the dots or select the next Urdu letter to
+            watch the particles regroup.
           </p>
         </div>
       </article>
@@ -296,9 +295,8 @@ export default function Studio() {
           <small>Graphic design · Typography</small>
           <h3>Make a poster</h3>
           <p>
-            My graphic design work spans brand identities, campaign graphics and
-            posters. Try your own headline, switch the palette and save a print
-            of your design.
+            Type a headline, choose a palette and shuffle the wave pattern.
+            Download your design as a PNG.
           </p>
         </div>
       </article>

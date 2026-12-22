@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { projects } from './content'
-import Studio from './Studio'
 import './showcase.css'
 
 export function Work() {
@@ -10,7 +9,27 @@ export function Work() {
       <h2>
         Selected work<span>.</span>
       </h2>
-      <Studio />
+      <div className="work-focus">
+        <article>
+          <small>AI applications · Computer vision</small>
+          <h3>Urdu Sign Language Translator</h3>
+          <p>
+            One of several AI apps I’ve worked on, this web app uses machine
+            learning to recognize individual Urdu letters from photos of hand
+            signs. My team and I designed it so the next step could be
+            recognizing whole words.
+          </p>
+        </article>
+        <article>
+          <small>Graphic design · UI/UX</small>
+          <h3>Brand identities & interfaces</h3>
+          <p>
+            I design logos, posters, campaign emails and mobile interfaces. I
+            use Illustrator for the artwork and Figma to test how the same
+            colors, type and layouts work across screens.
+          </p>
+        </article>
+      </div>
       <div className="client-work">
         <h3>
           Client websites<span>.</span>
